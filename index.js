@@ -34,7 +34,12 @@ app.use((err, req, res, next) => {
   return res.status(500).json({ message: 'Something went wrong.' });
 });
 
-// Start server
-app.listen(PORT, () => {
-  console.log(`✅ Server is running on http://localhost:${PORT}`);
-});
+// Start a server only when run directly (`node index.js`). On Vercel the
+// exported app becomes a serverless function, so no listener is needed there.
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`✅ Server is running on http://localhost:${PORT}`);
+  });
+}
+
+module.exports = app;
